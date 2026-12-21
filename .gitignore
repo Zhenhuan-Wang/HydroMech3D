@@ -1,0 +1,43 @@
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+
+# CMake and compiler outputs
+/build/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+compile_commands.json
+
+# Compiled objects and binaries
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Simulation outputs and scratch data
+Test_results*/
+**/Test_results*/
+results/
+**/results/
+**/output_nc/
+*.nc
+*.h5
+*.hdf5
+
+.plot_cache/
+**/.plot_cache/

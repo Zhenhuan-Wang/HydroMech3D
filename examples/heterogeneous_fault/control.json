@@ -1,0 +1,98 @@
+{
+  "Program name": "HydroMech3D",
+  "Base name": "control",
+  "Results path": "results/heterogeneous_fault/control/",
+  "Description": "Heterogeneous fault (control)",
+  "Mesh": {
+    "File": "fault.msh",
+    "Interpolation order": 0,
+    "Kernel domain": "half_space",
+    "Problem": "triangle"
+  },
+  "Solver parameters": {
+    "Initial time": 0.0,
+    "Maximum time": 13203045969.378616,
+    "Time step": 10000.0,
+    "Maximum time step": 10000000.0,
+    "Time step amplification factor": 1.1,
+    "Time step reduction factor": 2.0,
+    "Tolerance RK": 1e-05,
+    "Export current solution every i time steps": 1,
+    "Export stress every i time steps": 0,
+    "Pressure boundary condition": "Neumann",
+    "Fluid pressure solver": "implicit",
+    "Loading rate": 0.0,
+    "Tectonic loading mode": "regional stress rate",
+    "Operator backend": "hmatrix",
+    "problem_type": "shear_only",
+    "Poroelasticity": 0,
+    "Skempton coefficient": 0.0,
+    "Pressure limit enable": 0,
+    "Pressure absolute tolerance": 20000.0,
+    "Pressure relative tolerance": 0.01,
+    "Pressure minimum tolerance": 1000.0,
+    "Pressure reference scale": 1000000.0,
+    "Pressure Coulomb safety factor": 0.02,
+    "Pressure effective stress safety factor": 0.02,
+    "Regional stress rate": {
+      "Sxx": 0.0,
+      "Syy": 0.0,
+      "Szz": 0.0,
+      "Sxy": 0.0,
+      "Sxz": 0.0,
+      "Syz": 0.0
+    },
+    "H matrix control": {
+      "ACA tolerance": 0.0001,
+      "Admissibility": 2.0,
+      "Leaf size": 64
+    },
+    "Adaptive time step constant": 1.0
+  },
+  "Model parameters": {
+    "Injection condition": {
+      "Type": "Rate control",
+      "Source element": 93439,
+      "Rate schedule": {
+        "Mode": "table",
+        "Times": [
+          12571893969.378616,
+          13203045969.378616
+        ],
+        "Values": [
+          0.0,
+          0.0
+        ],
+        "Interpolation": "previous",
+        "Extrapolation before first point": "zero",
+        "Extrapolation after last point": "zero"
+      }
+    },
+    "Rock properties": {
+      "Young's modulus": 75000000000.0,
+      "Poisson's ratio": 0.25,
+      "Density": 2700.0,
+      "Shear wave speed": 3333.3333333333335
+    },
+    "Fluid properties": {
+      "Rheology": "Newtonian",
+      "Density": 1000.0,
+      "Viscosity": 0.0001
+    },
+    "Fluid flow": {
+      "Flow": true,
+      "Type": "fault diffusion"
+    },
+    "Fault properties": {
+      "Friction": {
+        "Formulation": "Regularized",
+        "Reference friction coefficient": 0.6,
+        "Reference velocities": 1e-06
+      },
+      "Hydraulic properties": {
+        "Initial hydraulic aperture": 0.01
+      }
+    },
+    "Element-wise data file": "fault.csv"
+  }
+}

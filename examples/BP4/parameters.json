@@ -1,0 +1,76 @@
+{
+  "Program name": "HydroMech3D",
+  "Results path": "results/BP4/",
+  "Base name": "BP4",
+  "Description": "SEAS BP4-QD",
+  "Mesh": {
+    "File": "fault.msh",
+    "Interpolation order": 0,
+    "Kernel domain": "full_space",
+    "Problem": "rectangle"
+  },
+  "Model parameters": {
+    "Injection condition": {
+      "Type": "Rate control",
+      "Source element": 19280,
+      "Constant overpressure source element": [
+        0.0
+      ],
+      "Mass rate - Source Element": [
+        0.0
+      ],
+      "Time at which injection change - Source Elem": [
+        180000.0
+      ]
+    },
+    "Rock properties": {
+      "Young's modulus": 80095300800.0,
+      "Poisson's ratio": 0.25,
+      "Density": 2670.0,
+      "Shear wave speed": 3464.0
+    },
+    "Fault properties": {
+      "Friction": {
+        "Formulation": "Regularized",
+        "Reference friction coefficient": 0.6,
+        "Reference velocities": 1e-06
+      },
+      "Hydraulic properties": {
+        "Initial hydraulic aperture": 5.0
+      }
+    },
+    "Fluid properties": {
+      "Rheology": "Newtonian",
+      "Density": 1000.0,
+      "Viscosity": 0.001
+    },
+    "Fluid flow": {
+      "Flow": false
+    },
+    "Element-wise data file": "fault-data.csv"
+  },
+  "Solver parameters": {
+    "Initial time": 0.0,
+    "Maximum time": 47304000000,
+    "Maximum time step": 630720.0,
+    "Time step": 0.001,
+    "Time step amplification factor": 1.1,
+    "Time step reduction factor": 2.0,
+    "Tolerance RK": 1e-05,
+    "Export current solution every i time steps": 5,
+    "Export stress every i time steps": 0,
+    "Pressure boundary condition": "Neumann",
+    "Loading rate": 1e-09,
+    "Profile report every accepted steps": 100,
+    "Operator backend": "hmatrix",
+    "Tectonic loading mode": "constant loading rate",
+    "problem_type": "shear_only",
+    "Fluid pressure solver": "implicit",
+    "H matrix control": {
+      "ACA tolerance": 0.0001,
+      "Admissibility": 2.0,
+      "Leaf size": 64
+    },
+    "Adaptive time step constant": 1.0
+  }
+}

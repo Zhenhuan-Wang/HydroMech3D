@@ -1,0 +1,7 @@
+{
+  "Restart": {
+    "Input file": "injection.json",
+    "Checkpoint file": "initial-state.json",
+    "Time step": 1.0
+  }
+}

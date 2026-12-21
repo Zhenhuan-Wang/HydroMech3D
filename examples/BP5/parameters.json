@@ -1,0 +1,76 @@
+{
+  "Program name": "HydroMech3D",
+  "Results path": "results/BP5/",
+  "Base name": "BP5",
+  "Description": "SEAS BP5-QD",
+  "Mesh": {
+    "File": "fault.msh",
+    "Interpolation order": 0,
+    "Kernel domain": "half_space",
+    "Problem": "triangle"
+  },
+  "Model parameters": {
+    "Injection condition": {
+      "Type": "Rate control",
+      "Source element": 15840,
+      "Constant overpressure source element": [
+        0.0
+      ],
+      "Mass rate - Source Element": [
+        0.0
+      ],
+      "Time at which injection change - Source Elem": [
+        0.0
+      ]
+    },
+    "Rock properties": {
+      "Young's modulus": 80095300800.0,
+      "Poisson's ratio": 0.25,
+      "Density": 2670.0,
+      "Shear wave speed": 3464.0
+    },
+    "Fault properties": {
+      "Friction": {
+        "Formulation": "Regularized",
+        "Reference friction coefficient": 0.6,
+        "Reference velocities": 1e-06
+      },
+      "Hydraulic properties": {
+        "Initial hydraulic aperture": 5.0
+      }
+    },
+    "Fluid properties": {
+      "Rheology": "Newtonian",
+      "Density": 1000.0,
+      "Viscosity": 0.001
+    },
+    "Fluid flow": {
+      "Flow": false
+    },
+    "Element-wise data file": "fault-data.csv"
+  },
+  "Solver parameters": {
+    "Initial time": 0.0,
+    "Maximum time": 56764800000.0,
+    "Time step": 0.001,
+    "Maximum time step": 100000000.0,
+    "Time step amplification factor": 1.1,
+    "Time step reduction factor": 2.0,
+    "Tolerance RK": 1e-05,
+    "Export current solution every i time steps": 20,
+    "Export stress every i time steps": 0,
+    "Pressure boundary condition": "Neumann",
+    "Fluid pressure solver": "implicit",
+    "Loading rate": 1e-09,
+    "Profile report every accepted steps": 100,
+    "H matrix control": {
+      "ACA tolerance": 0.0001,
+      "Admissibility": 2.0,
+      "Leaf size": 64
+    },
+    "Tectonic loading mode": "constant loading rate",
+    "Adaptive time step constant": 1.0,
+    "Operator backend": "hmatrix",
+    "problem_type": "shear_only"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "Program name": "HydroMech3D",
+  "Results path": "results/off_fault_injection/C-dt500/",
+  "Base name": "C-dt500",
+  "Description": "Exchange and diffusion (C)",
+  "Mesh": {
+    "File": "fault.msh",
+    "Interpolation order": 0,
+    "Kernel domain": "full_space",
+    "Problem": "rectangle"
+  },
+  "Solver parameters": {
+    "Initial time": 0.0,
+    "Maximum time": 1200000.0,
+    "Time step": 10.0,
+    "Maximum time step": 500.0,
+    "Time step amplification factor": 1.08,
+    "Time step reduction factor": 2.0,
+    "Tolerance RK": 1e-08,
+    "Export current solution every i time steps": 5,
+    "Export stress every i time steps": 0,
+    "Pressure boundary condition": "Neumann",
+    "Fluid pressure solver": "implicit",
+    "Loading rate": 0.0,
+    "Undrained poroelasticity": 0,
+    "Pressure linear solver tolerance": 1e-12,
+    "Tectonic loading mode": "constant loading rate",
+    "Adaptive time step constant": 1.0,
+    "Operator backend": "hmatrix",
+    "problem_type": "shear_only",
+    "H matrix control": {
+      "ACA tolerance": 0.0001,
+      "Admissibility": 2.0,
+      "Leaf size": 64
+    }
+  },
+  "Model parameters": {
+    "Injection condition": {
+      "Type": "Rate control",
+      "Source element": 25109,
+      "Rate schedule": {
+        "Mode": "table",
+        "Times": [
+          0.0,
+          600000.0
+        ],
+        "Values": [
+          6.0,
+          0.0
+        ],
+        "Interpolation": "previous",
+        "Extrapolation before first point": "zero",
+        "Extrapolation after last point": "zero"
+      }
+    },
+    "Rock properties": {
+      "Young's modulus": 30000000000.0,
+      "Poisson's ratio": 0.25,
+      "Density": 2700.0,
+      "Shear wave speed": 3000.0
+    },
+    "Fault properties": {
+      "Friction": {
+        "Formulation": "Regularized",
+        "Reference friction coefficient": 0.6,
+        "Reference velocities": 1e-09
+      },
+      "Hydraulic properties": {
+        "Initial hydraulic aperture": 4.0
+      }
+    },
+    "Fluid properties": {
+      "Rheology": "Newtonian",
+      "Density": 1000.0,
+      "Viscosity": 0.001
+    },
+    "Fluid flow": {
+      "Flow": true,
+      "Type": "fault diffusion + volume source",
+      "Injection point": [
+        0.0,
+        100.0,
+        -1000.0
+      ],
+      "Permeability": 1e-15,
+      "Hydraulic diffusivity": 0.01,
+      "Storage coefficient": 1e-10,
+      "Minimum radius": 1.0,
+      "Start time": 0.0,
+      "Leakoff coefficient": 3e-05
+    },
+    "Element-wise data file": "fault.csv"
+  }
+}
